@@ -13,7 +13,7 @@ namespace adas{
     }
     void ExecutorImpl::Execute(const std::string &commands) noexcept{
         //遍历commands里面的每个指令cmd
-        /*for(const auto cmd : commands)
+        for(const auto cmd : commands)
         {
             //如果是M指令
             if (cmd == 'M')
@@ -24,6 +24,6 @@ namespace adas{
                 else if (pose.heading == 'N') {++pose.y;}
                 else if (pose.heading == 'S') {--pose.y;}
             }
-        }*/
+        }
     }
 }
