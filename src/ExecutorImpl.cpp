@@ -12,25 +12,22 @@ namespace adas{
         //std::nothrow 是c++标准库中的一个常量，用于指示在分配内存时不抛出任何异常
         return new(std::nothrow) ExecutorImpl(pose);
     }
-    void ExecutorImpl::Execute(const std::string &commands) noexcept{
-        //遍历commands里面的每个指令cmd
-        for(const auto cmd : commands)
-        {
-            std::unique_ptr<ICommand> cmder;
-            if (cmd == 'M'){
+    void ExecutorImpl::Execute(const std::string& commands) noexcept
+    {
+        for (const auto cmd : commands) {
+                std::unique_ptr<ICommand> cmder;
+                if (cmd == 'M') {
                 cmder = std::make_unique<MoveCommand>();
-            }else if (cmd == 'L') {
+            } else if (cmd == 'L') {
                 cmder = std::make_unique<TurnLeftCommand>();
-            }else if (cmd == 'R') {
+            } else if (cmd == 'R') {
                 cmder = std::make_unique<TurnRightCommand>();
+            } else if (cmd == 'F') {
+                cmder = std::make_unique<FastCommand>();
             }
-            else if(cmd == 'F'){
-                isFast = !isFast;//每次收到F指令，切换isFast
-            }
-            if(cmder){
+            if (cmder) {
                 cmder->DoOperate(*this);
             }
-            
         }
     }
     void ExecutorImpl::Move() noexcept
@@ -66,6 +63,14 @@ namespace adas{
         }else if (pose.heading == 'N'){
             pose.heading = 'E';
         }
+    }
+    void ExecutorImpl::Fast() noexcept
+    {
+        fast = !fast;
+    }
+    bool ExecutorImpl::IsFast() const noexcept
+    {
+        return fast;
     }
 }
 

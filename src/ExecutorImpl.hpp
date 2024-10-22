@@ -21,6 +21,9 @@ namespace adas{
         void Execute(const std::string &commands) noexcept override;
     private:
         Pose pose;//当前姿势
+        void Fast(void) noexcept; 
+        bool IsFast(void) const noexcept;
+        bool fast{false};
         bool isFast;
         void Move(void) noexcept;
         void TurnLeft(void) noexcept;
@@ -36,6 +39,9 @@ namespace adas{
         public:
             void DoOperate(ExecutorImpl& executor) const noexcept override
             {
+                if (executor.IsFast()) {
+                    executor.Move();
+                }
                 executor.Move();
             }
         };
@@ -44,6 +50,9 @@ namespace adas{
         public:
             void DoOperate(ExecutorImpl& executor) const noexcept override
             {
+                if (executor.IsFast()) {
+                    executor.Move();
+                }
                 executor.TurnLeft();
             }
         };
@@ -52,9 +61,20 @@ namespace adas{
         public:
             void DoOperate(ExecutorImpl& executor) const noexcept override
             {
+                if (executor.IsFast()) {
+                    executor.Move();
+                }
                 executor.TurnRight();
             }
         };
-    
+        class FastCommand final : public ICommand
+        {
+            public:
+            void DoOperate(ExecutorImpl& executor) const noexcept override
+            {
+                executor.Fast();
+            }
+        };
+        
     };
 }
