@@ -23,12 +23,12 @@ namespace adas{
         Pose pose;//当前姿势
         bool isFast;
         void Move(void) noexcept;
-    };
     
-    /*
+    
+    
     void TurnLeft(void) noexcept;
     void TurnRight(void) noexcept;
-    class  ICommand
+    /*class  ICommand
     {
     public:
         virtual ~ICommand() = default;
@@ -55,5 +55,5 @@ namespace adas{
             executor.TurnRight();
         }
     };*/
-    
+    };
 }
