@@ -41,6 +41,14 @@ namespace adas{
                 executor.TurnLeft();
             }
         };
+        class TurnRightCommand final //: public ICommand
+        {
+        public:
+            void DoOperate(ExecutorImpl& executor) const noexcept //override
+            {
+                executor.TurnRight();
+            }
+        };
     /*class  ICommand
     {
     public:
@@ -49,12 +57,6 @@ namespace adas{
     };
     
     
-    class TurnRightCommand final : public ICommand
-    {
-    public:
-        void DoOperate(ExecutorImpl& executor) const noexcept override{
-            executor.TurnRight();
-        }
-    };*/
+    */
     };
 }
