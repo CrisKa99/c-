@@ -1,13 +1,15 @@
 #include <gtest/gtest.h>
 #include <memory>
-#include <tuple>
+//#include <tuple>
 #include "Executor.hpp"
+#include "PoseEq.hpp"
+
 namespace adas{
     //比较两个姿态对象是否相等
-    bool operator==(const Pose &l, const Pose &r)
-    {
-        return std::tie(l.x, l.y, l.heading) == std::tie(r.x, r.y, r.heading);
-    }
+    //bool operator==(const Pose &l, const Pose &r)
+    //{
+    //    return std::tie(l.x, l.y, l.heading) == std::tie(r.x, r.y, r.heading);
+    //}
     //测试1
     TEST(ExecutorTest, should_return_init_pose_when_without_command){
         std::unique_ptr<Executor> executor(Executor::NewExecutor({0, 0, 'E'}));//给定初始姿态
