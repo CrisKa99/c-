@@ -2,7 +2,7 @@
 #include <new>
 
 namespace adas{
-    ExecutorImpl::ExecutorImpl(const Pose &pose) noexcept :pose(pose) {}
+    ExecutorImpl::ExecutorImpl(const Pose &pose) noexcept :pose(pose) ,isFast(false){}
 
     Pose ExecutorImpl::Query(void) const noexcept{
         return pose;
@@ -18,11 +18,8 @@ namespace adas{
             //如果是M指令
             if (cmd == 'M')
             {
-                //如果是M指令，则需要根据当前汽车姿势的朝向决定如何移动车辆（重新计算坐标）
-                if(pose.heading == 'E')       { ++pose.x; }
-                else if (pose.heading == 'W') { --pose.x; }
-                else if (pose.heading == 'N') { ++pose.y; }
-                else if (pose.heading == 'S') { --pose.y; }
+                Move();
+
             }
             else if (cmd == 'L') {
                 if (pose.heading == 'E')           { pose.heading = 'N';}
@@ -38,4 +35,17 @@ namespace adas{
             }
         }
     }
+    void ExecutorImpl::Move() noexcept
+{
+ if (pose.heading == 'E') {
+ ++pose.x;
+ } else if (pose.heading == 'W') {
+ --pose.x;
+ } else if (pose.heading == 'N') {
+ ++pose.y;
+ } else if (pose.heading == 'S') {
+ --pose.y;
+ }
 }
+}
+

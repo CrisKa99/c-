@@ -3,7 +3,7 @@
 #include <string>
 
 namespace adas{
-    class ExecutorImpl: public Executor
+    class ExecutorImpl final: public Executor
     {
     
     public:
@@ -21,5 +21,39 @@ namespace adas{
         void Execute(const std::string &commands) noexcept override;
     private:
         Pose pose;//当前姿势
+        bool isFast;
+        void Move(void) noexcept;
     };
+    
+    /*
+    void TurnLeft(void) noexcept;
+    void TurnRight(void) noexcept;
+    class  ICommand
+    {
+    public:
+        virtual ~ICommand() = default;
+        virtual void DoOperate(ExecutorImpl& executor) const noexcept = 0;
+    };
+    class MoveCommand final : public ICommand
+    {
+    public:
+        void DoOperate(ExecutorImpl& executor) const noexcept override{
+            executor.Move();
+        }
+    };
+    class TurnLeftCommand final : public ICommand
+    {
+    public:
+        void DoOperate(ExecutorImpl& executor) const noexcept override{
+            executor.TurnLeft();
+        }
+    };
+    class TurnRightCommand final : public ICommand
+    {
+    public:
+        void DoOperate(ExecutorImpl& executor) const noexcept override{
+            executor.TurnRight();
+        }
+    };*/
+    
 }
