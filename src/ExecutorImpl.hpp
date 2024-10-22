@@ -18,7 +18,7 @@ namespace adas{
         ExecutorImpl &operator=(const ExecutorImpl &) = delete;
         //查询当前汽车姿态，是父类抽象方法Query的具体实现
         Pose Query(void) const noexcept override;
-        //void Execute(const std::string &commands) noexcept override;
+        void Execute(const std::string &commands) noexcept override;
     private:
         Pose pose;//当前姿势
     };

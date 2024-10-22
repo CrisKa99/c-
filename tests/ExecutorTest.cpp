@@ -22,7 +22,7 @@ namespace adas{
         ASSERT_EQ(target, executor->Query());
     }
     //测试3
-    /*TEST(ExecutorTest, ExecutorTest_ExecutorTest_ExecutorTest_should_return_x_plus_1_geven_command_is_M_and_facing_is_E){
+    TEST(ExecutorTest, ExecutorTest_ExecutorTest_ExecutorTest_should_return_x_plus_1_geven_command_is_M_and_facing_is_E){
         //given 给定一个executor
         std::unique_ptr<Executor> executor(Executor::NewExecutor({0,0,'E'}));
         //when 调用executor的Execute方法去执行M指令
@@ -30,6 +30,6 @@ namespace adas{
         //then
         const Pose target({1,0,'E'});
         ASSERT_EQ(target,executor->Query());
-    }*/
+    }
     
 }

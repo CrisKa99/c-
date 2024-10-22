@@ -25,6 +25,6 @@ namespace adas{
         //查询当前汽车姿态
         virtual Pose Query(void) const noexcept = 0;
         //纯虚函数，执行一个用字符串表示的指令序列
-        //virtual void Execute(const std::string &commands) noexcept = 0;
+        virtual void Execute(const std::string &commands) noexcept = 0;
     };
 }
