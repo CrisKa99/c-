@@ -1,0 +1,35 @@
+#include <gtest/gtest.h>
+#include <memory>
+#include <tuple>
+#include "Executor.hpp"
+namespace adas{
+    //比较两个姿态对象是否相等
+    bool operator==(const Pose &l, const Pose &r)
+    {
+        return std::tie(l.x, l.y, l.heading) == std::tie(r.x, r.y, r.heading);
+    }
+    //测试1
+    TEST(ExecutorTest, should_return_init_pose_when_without_command){
+        std::unique_ptr<Executor> executor(Executor::NewExecutor({0, 0, 'E'}));//给定初始姿态
+        const Pose target({0, 0, 'E'});
+        //构造Executor对象时的初始姿势是{0, 0, 'E'}，那么executor->Query()返回的Executor对象的姿势必须等于target，否则测试失败
+        ASSERT_EQ(target, executor->Query());
+    }
+    //测试2
+    TEST(ExecutorTest, should_return_default_pose_when_without_init_and_command){
+        std::unique_ptr<Executor> executor(Executor::NewExecutor());//没有给初始姿态
+        const Pose target({0, 0, 'N'});
+        ASSERT_EQ(target, executor->Query());
+    }
+    //测试3
+    /*TEST(ExecutorTest, ExecutorTest_ExecutorTest_ExecutorTest_should_return_x_plus_1_geven_command_is_M_and_facing_is_E){
+        //given 给定一个executor
+        std::unique_ptr<Executor> executor(Executor::NewExecutor({0,0,'E'}));
+        //when 调用executor的Execute方法去执行M指令
+        executor->Execute("M");
+        //then
+        const Pose target({1,0,'E'});
+        ASSERT_EQ(target,executor->Query());
+    }*/
+    
+}
