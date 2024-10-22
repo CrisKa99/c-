@@ -63,6 +63,7 @@ namespace adas{
         const Pose target({0,0,'N'});
         ASSERT_EQ(target,executor->Query());
     }
+    //测试8
     TEST(ExecutorTest,should_return_facing_W_given_command_is_L_and_facing_is_N)
     {
         std::unique_ptr<Executor> executor(Executor::NewExecutor({0,0,'N'}));
@@ -70,6 +71,7 @@ namespace adas{
         const Pose target({0,0,'W'});
         ASSERT_EQ(target,executor->Query());
     }
+    //测试9
     TEST(ExecutorTest,should_return_facing_S_given_command_is_L_and_facing_is_W)
     {
         std::unique_ptr<Executor> executor(Executor::NewExecutor({0,0,'W'}));
@@ -77,6 +79,7 @@ namespace adas{
         const Pose target({0,0,'S'});
         ASSERT_EQ(target,executor->Query());
     }
+    //测试10
     TEST(ExecutorTest,should_return_facing_E_given_command_is_L_and_facing_is_S)
     {
         std::unique_ptr<Executor> executor(Executor::NewExecutor({0,0,'S'}));
@@ -84,5 +87,36 @@ namespace adas{
         const Pose target({0,0,'E'});
         ASSERT_EQ(target,executor->Query());
     }
-
+    //测试11
+    TEST(ExecutorTest,should_return_facing_S_given_command_is_R_and_facing_is_E)
+    {
+        std::unique_ptr<Executor> executor(Executor::NewExecutor({0,0,'E'}));
+        executor->Execute("R");
+        const Pose target({0,0,'S'});
+        ASSERT_EQ(target,executor->Query());
+    }
+    //测试12
+    TEST(ExecutorTest,should_return_facing_W_given_command_is_R_and_facing_is_S)
+    {
+        std::unique_ptr<Executor> executor(Executor::NewExecutor({0,0,'S'}));
+        executor->Execute("R");
+        const Pose target({0,0,'W'});
+        ASSERT_EQ(target,executor->Query());
+    }
+    //测试13
+    TEST(ExecutorTest,should_return_facing_N_given_command_is_R_and_facing_is_W)
+    {
+        std::unique_ptr<Executor> executor(Executor::NewExecutor({0,0,'W'}));
+        executor->Execute("R");
+        const Pose target({0,0,'N'});
+        ASSERT_EQ(target,executor->Query());
+    }
+    //测试14
+    TEST(ExecutorTest,should_return_facing_E_given_command_is_R_and_facing_is_N)
+    {
+        std::unique_ptr<Executor> executor(Executor::NewExecutor({0,0,'N'}));
+        executor->Execute("R");
+        const Pose target({0,0,'E'});
+        ASSERT_EQ(target,executor->Query());
+    }
 }
