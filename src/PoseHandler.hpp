@@ -1,10 +1,12 @@
 #pragma once
 #include "Executor.hpp"
+#include "Direction.hpp "
 namespace adas{
     class PoseHandler final
     {
     private:
-        Pose pose;
+        Point point;
+        const Direction* facing;
         bool fast{false};//是否处于快速状态
     public:
         PoseHandler(const Pose& pose) noexcept;
