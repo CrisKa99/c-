@@ -1,51 +1,55 @@
 #pragma once
 #include "ExecutorImpl.hpp"
+#include "PoseHandler.hpp"
+
 namespace adas {
-    class  ICommand
+    class ICommand
     {
-    public:
+        public:
         virtual ~ICommand() = default;
-        virtual void DoOperate(ExecutorImpl& executor) const noexcept = 0;
+        virtual void DoOperate(PoseHandler& poseHandler) const 
+        noexcept = 0;
     };
     class MoveCommand final : public ICommand
     {
-    public:
-        void DoOperate(ExecutorImpl& executor) const noexcept override
+        public:
+        void DoOperate(PoseHandler& poseHandler) const noexcept 
+        override
         {
-            if (executor.IsFast()) {
-                executor.Move();
-            }
-            executor.Move();
+        if (poseHandler.IsFast()) {
+        poseHandler.Move();
+        }
+        poseHandler.Move();
         }
     };
     class TurnLeftCommand final : public ICommand
     {
     public:
-        void DoOperate(ExecutorImpl& executor) const noexcept override
-        {
-            if (executor.IsFast()) {
-                executor.Move();
-            }
-            executor.TurnLeft();
-        }
+    void DoOperate(PoseHandler& poseHandler) const noexcept override
+    {
+    if (poseHandler.IsFast()) {
+    poseHandler.Move();
+    }
+    poseHandler.TurnLeft();
+    }
     };
     class TurnRightCommand final : public ICommand
     {
-    public:
-        void DoOperate(ExecutorImpl& executor) const noexcept override
+        public:
+        void DoOperate(PoseHandler& poseHandler) const noexcept override
         {
-            if (executor.IsFast()) {
-                executor.Move();
-            }
-            executor.TurnRight();
+        if (poseHandler.IsFast()) {
+        poseHandler.Move();
+        }
+        poseHandler.TurnRight();
         }
     };
     class FastCommand final : public ICommand
     {
         public:
-        void DoOperate(ExecutorImpl& executor) const noexcept override
+        void DoOperate(PoseHandler& poseHandler) const noexcept override
         {
-            executor.Fast();
+        poseHandler.Fast();
         }
     };
 }

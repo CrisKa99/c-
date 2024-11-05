@@ -1,12 +1,13 @@
 #include "ExecutorImpl.hpp"
+#include "Command.hpp"
 #include <new>
 #include <memory>
 
 namespace adas{
-    ExecutorImpl::ExecutorImpl(const Pose &pose) noexcept :pose(pose) ,isFast(false){}
+    ExecutorImpl::ExecutorImpl(const Pose &pose) noexcept :poseHandler(pose){}
 
     Pose ExecutorImpl::Query(void) const noexcept{
-        return pose;
+        return poseHandler.Query();
     }
     Executor *Executor::NewExecutor(const Pose &pose) noexcept{
         //std::nothrow 是c++标准库中的一个常量，用于指示在分配内存时不抛出任何异常
@@ -15,8 +16,8 @@ namespace adas{
     void ExecutorImpl::Execute(const std::string& commands) noexcept
     {
         for (const auto cmd : commands) {
-                std::unique_ptr<ICommand> cmder;
-                if (cmd == 'M') {
+            std::unique_ptr<ICommand> cmder = nullptr;
+            if (cmd == 'M') {
                 cmder = std::make_unique<MoveCommand>();
             } else if (cmd == 'L') {
                 cmder = std::make_unique<TurnLeftCommand>();
@@ -26,51 +27,10 @@ namespace adas{
                 cmder = std::make_unique<FastCommand>();
             }
             if (cmder) {
-                cmder->DoOperate(*this);
+                cmder->DoOperate(poseHandler);
             }
         }
     }
-    void ExecutorImpl::Move() noexcept
-    {
-        if(pose.heading == 'E'){
-            ++pose.x;
-        }else if(pose.heading == 'W'){
-            --pose.x;
-        }else if(pose.heading == 'N'){
-            ++pose.y;
-        }else if(pose.heading == 'S'){
-            --pose.y;
-        }
-    }
-    void ExecutorImpl::TurnLeft() noexcept{
-        if (pose.heading == 'E'){
-            pose.heading = 'N';
-        }else if (pose.heading == 'N'){
-            pose.heading = 'W';
-        }else if (pose.heading == 'W'){ 
-            pose.heading = 'S';
-        }else if (pose.heading == 'S'){ 
-            pose.heading = 'E';
-        }
-    }
-    void ExecutorImpl::TurnRight(void) noexcept{
-        if (pose.heading == 'E'){ 
-            pose.heading = 'S';
-        }else if (pose.heading == 'S'){ 
-            pose.heading = 'W';
-        }else if (pose.heading == 'W'){ 
-            pose.heading = 'N';
-        }else if (pose.heading == 'N'){
-            pose.heading = 'E';
-        }
-    }
-    void ExecutorImpl::Fast() noexcept
-    {
-        fast = !fast;
-    }
-    bool ExecutorImpl::IsFast() const noexcept
-    {
-        return fast;
-    }
+
 }
 
