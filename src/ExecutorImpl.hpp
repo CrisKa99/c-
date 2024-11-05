@@ -19,15 +19,15 @@ namespace adas{
         //查询当前汽车姿态，是父类抽象方法Query的具体实现
         Pose Query(void) const noexcept override;
         void Execute(const std::string &commands) noexcept override;
-    private:
-        Pose pose;//当前姿势
-        void Fast(void) noexcept; 
-        bool IsFast(void) const noexcept;
-        bool fast{false};
-        bool isFast;
         void Move(void) noexcept;
         void TurnLeft(void) noexcept;
         void TurnRight(void) noexcept;
+        void Fast(void) noexcept; 
+        bool IsFast(void) const noexcept;
+    private:
+        Pose pose;//当前姿势 
+        bool fast{false};
+        bool isFast;
         class  ICommand
         {
         public:
