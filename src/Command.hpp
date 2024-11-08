@@ -11,9 +11,17 @@ namespace adas {
         void operator()(PoseHandler& poseHandler) const noexcept
         {
             if (poseHandler.IsFast()) {
-                poseHandler.Move();
+                if (poseHandler.IsReverse()){
+                    poseHandler.Backward();
+                }else{
+                    poseHandler.Forward();
+                }
             }
-            poseHandler.Move();
+            if (poseHandler.IsReverse()){
+                poseHandler.Backward();
+            }else{
+                poseHandler.Forward();
+            }
         }
     };
     class TurnLeftCommand final
@@ -22,9 +30,17 @@ namespace adas {
         void operator()(PoseHandler& poseHandler) const noexcept
         {
             if (poseHandler.IsFast()) {
-                poseHandler.Move();
+                if (poseHandler.IsReverse()){
+                    poseHandler.Backward();
+                }else{
+                    poseHandler.Forward();
+                }
             }
-            poseHandler.TurnLeft();
+            if (poseHandler.IsReverse()){
+                poseHandler.TurnRight();
+            }else{
+                poseHandler.TurnLeft();
+            }
         }
     };
     class TurnRightCommand final
@@ -32,10 +48,19 @@ namespace adas {
     public:
         void operator()(PoseHandler& poseHandler) const noexcept
         {
-            if (poseHandler.IsFast()) {
-                poseHandler.Move();
+           if (poseHandler.IsFast()) {
+                if (poseHandler.IsReverse()){
+                    poseHandler.Backward();
+                }else{
+                    poseHandler.Forward();
+                }
             }
-            poseHandler.TurnRight();
+            if (poseHandler.IsReverse()){
+                poseHandler.TurnLeft();
+
+            }else{
+                poseHandler.TurnRight();
+            }
         }
     };
     class FastCommand final
@@ -44,6 +69,13 @@ namespace adas {
         void operator()(PoseHandler& poseHandler) const noexcept
         {
             poseHandler.Fast();
+        }
+    };
+    class ReverseCommand final{
+    public:
+        void operator()(PoseHandler& poseHandler) const noexcept
+        {
+            poseHandler.Reverse();
         }
     };
 }
