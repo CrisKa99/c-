@@ -10,7 +10,7 @@ namespace adas
         ~Singleton(void) = default;
     public:
         //单例模式，使用静态方法获取静态实例
-        static T Instance(void) noexcept
+        static T& Instance(void) noexcept
         {
             static T instance;
             return instance;

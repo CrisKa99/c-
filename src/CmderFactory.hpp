@@ -6,10 +6,13 @@
 
 namespace adas
 {
+    using Cmder = std::function<void(PoseHandler& poseHandler)>;
+    using CmderList = std::list<Cmder>;
+
     class CmderFactory final
     {
     private:
-        const std::unordered_map<char, std::function<void(PoseHandler& poseHandler)>> cmderMap {
+        const std::unordered_map<char, Cmder> cmderMap {
             {'M', MoveCommand()},
             {'L', TurnLeftCommand()},
             {'R', TurnRightCommand()},
@@ -18,10 +21,12 @@ namespace adas
         };
     public:
         CmderFactory(void) = default;
-        ~CmderFactory(void) = default;
+        ~CmderFactory(void)  = default;
 
         CmderFactory(const CmderFactory&) = delete;
         CmderFactory& operator=(const CmderFactory&) = delete;
+
+        CmderList GetCmders(const std::string& commands) const noexcept;
     };
     
 } // namespace adas
