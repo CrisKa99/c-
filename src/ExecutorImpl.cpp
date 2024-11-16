@@ -13,7 +13,7 @@ namespace adas{
     Pose ExecutorImpl::Query(void) const noexcept{
         return poseHandler.Query();
     }
-    Executor *Executor::NewExecutor(const Pose &pose) noexcept{
+    Executor *Executor::NewExecutor(const Pose &pose,const ExecutorType executorType) noexcept{
         //std::nothrow 是c++标准库中的一个常量，用于指示在分配内存时不抛出任何异常
         return new(std::nothrow) ExecutorImpl(pose);
     }

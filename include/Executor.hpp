@@ -8,17 +8,18 @@ namespace adas{
         int y;
         char heading; //N,S,E,W分别代表四个方向
     };
-    
-    /*enum class ExecutorType{
+    //车辆枚举类型
+    enum class ExecutorType{
         NORMAL,
         SPORTS_CAR,
         BUS,
-    };*/
+    };
     
     class Executor
     {
     public:
-        static Executor *NewExecutor(const Pose &pose = {0, 0, 'N'}) noexcept;
+        static Executor *NewExecutor(const Pose &pose = {0, 0, 'N'},
+            const ExecutorType executorType = ExecutorType::NORMAL) noexcept;
         
         //默认构造函数
         Executor(void) = default;
