@@ -1,46 +1,6 @@
 #include "CmderFactory.hpp"
 namespace adas
 {
-    //using CmderList = std::list<Cmder>;
-    /*CmderList CmderFactory::GetCmders(const std::string& commands) const noexcept{
-        CmderList cmders;
-        for(const auto cmd : ParseCommandString(commands)){
-            auto it = cmderMap.find(cmd);
-            if(it != cmderMap.end()){
-                cmders.push_back(it->second);
-            }
-        }
-        return cmders;
-    }*/
-    /*CmderList CmderFactory::GetCmders(const std::string& commands) const noexcept{
-        CmderList cmders;
-        for(const auto command : commands){
-            switch (command)
-            {
-            case 'M':
-                cmders.push_back(MoveCommand());
-                break;
-            case 'L':
-                cmders.push_back(TurnLeftCommand());
-                break;
-            case 'R':
-                cmders.push_back(TurnRightCommand());
-                break;
-            case 'F':
-                cmders.push_back(FastCommand());
-                break;
-            case 'B':
-                cmders.push_back(ReverseCommand());
-                break;
-            case 'T':
-                cmders.push_back(ReverseCommand());
-                break;
-            default:
-                break;
-            }
-        }
-        return cmders;
-    }*/
    CmderList CmderFactory::GetCmders(const std::string& commands) const noexcept
     {
         CmderList cmders;

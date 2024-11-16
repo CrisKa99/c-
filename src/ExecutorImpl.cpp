@@ -1,7 +1,7 @@
 #include "ExecutorImpl.hpp"
 //#include "Command.hpp"
-#include "CmderFactory.hpp"
-#include "Singleton.hpp"
+#include "..\src\cmder\CmderFactory.hpp"
+#include "..\src\core\Singleton.hpp"
 #include <algorithm>
 //#include <new>
 //#include <memory>
