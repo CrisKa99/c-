@@ -75,5 +75,9 @@ namespace adas
             actionVec[static_cast<uint16_t>(actionType)](poseHandler);
         });
     }
-
+    ActionGroup& ActionGroup::operator+=(const ActionGroup& rhs) noexcept {
+        // 使用insert方法将rhs中的所有动作添加到当前对象的actions列表中
+        this->actions.insert(this->actions.end(), rhs.actions.begin(), rhs.actions.end());
+        return *this; // 返回当前对象的引用
+    }
 } // namespace adas

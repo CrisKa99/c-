@@ -1,10 +1,8 @@
 #pragma once
-#include "Executor.hpp"
-#include "..\src\core\PoseHandler.hpp"
-#include <string>
-/*#include <memory>
-#include "cmder/CmderOrchestrator.hpp
-#include "core/PoseHandler.hpp"*/
+//#include "Executor.hpp"
+#include <memory>
+#include "cmder/CmderOrchestrator.hpp"
+#include "core/PoseHandler.hpp"
 
 namespace adas{
     class ExecutorImpl final: public Executor
@@ -12,7 +10,7 @@ namespace adas{
     
     public:
         //构造函数
-        explicit ExecutorImpl(const Pose& pose) noexcept;
+        explicit ExecutorImpl(const Pose& pose, CmderOrchestrator* orchestrator) noexcept;
         //默认析构函数
         ~ExecutorImpl() noexcept = default;
         //不能拷贝
@@ -25,5 +23,6 @@ namespace adas{
         void Execute(const std::string &commands) noexcept override;
     private:
         PoseHandler poseHandler;//状态管理类
+        std::unique_ptr<CmderOrchestrator> orchestrator;
     };
 }

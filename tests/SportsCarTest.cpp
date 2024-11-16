@@ -59,7 +59,7 @@ namespace adas
     //FBL
     TEST_F(SportsCarTest,should_return_x_minus_1_y_plus_1_and_facing_S_given_command_is_FBL_and_facing_is_E){
         executor->Execute("FBL");
-        const Pose target{1,1,'S'};
+        const Pose target{-1,1,'S'};
         ASSERT_EQ(target, executor->Query());
     }
     //R
