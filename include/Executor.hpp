@@ -8,6 +8,13 @@ namespace adas{
         int y;
         char heading; //N,S,E,W分别代表四个方向
     };
+    
+    /*enum class ExecutorType{
+        NORMAL,
+        SPORTS_CAR,
+        BUS,
+    };*/
+    
     class Executor
     {
     public:
